@@ -1,0 +1,55 @@
+---
+const {
+  title = "Jamlick Sagide | Software Developer in Kenya",
+  description = "The personal website of Jamlick Sagide, a software developer in Kenya interested in backend engineering, cybersecurity and AI security.",
+  path = Astro.url.pathname,
+  image = "/images/og-cover.svg",
+  type = "website"
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://jamlicksagide.vercel.app");
+const canonical = new URL(path, site).toString();
+const imageUrl = new URL(image, site).toString();
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jamlick Sagide",
+  url: site.toString(),
+  image: imageUrl,
+  jobTitle: "Software Developer",
+  description,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "KE"
+  },
+  sameAs: [
+    "https://github.com/xcdie",
+    "https://www.linkedin.com/in/jamlick-sagide-b6075434a/",
+    "https://tryhackme.com/p/jamlickmarsh400"
+  ],
+  knowsAbout: [
+    "Software development",
+    "Backend engineering",
+    "API design",
+    "Cybersecurity",
+    "AI security"
+  ]
+};
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Jamlick Sagide" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content="Jamlick Sagide personal portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>

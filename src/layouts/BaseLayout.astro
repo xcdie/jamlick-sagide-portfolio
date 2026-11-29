@@ -1,0 +1,76 @@
+---
+import Seo from "../components/Seo.astro";
+import "../styles/global.css";
+
+const {
+  title,
+  description,
+  path,
+  active = ""
+} = Astro.props;
+
+const nav = [
+  { href: "/", label: "Home", key: "home" },
+  { href: "/about/", label: "About", key: "about" },
+  { href: "/projects/", label: "Projects", key: "projects" },
+  { href: "/skills/", label: "Skills", key: "skills" },
+  { href: "/experience/", label: "Experience", key: "experience" },
+  { href: "/contact/", label: "Contact", key: "contact" }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1224" />
+    <Seo title={title} description={description} path={path} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="wordmark" href="/" aria-label="Jamlick Sagide home">
+          <span class="wordmark-mark">JS</span>
+          <span>JAMLICK SAGIDE</span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="main-nav" aria-label="Main navigation">
+          {nav.map((item) => (
+            <a href={item.href} class:list={{ active: active === item.key }}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="wordmark footer-wordmark" href="/">
+            <span class="wordmark-mark">JS</span><span>JAMLICK SAGIDE</span>
+          </a>
+          <p class="muted footer-note">Building useful technology. Learning in public.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/xcdie" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/jamlicksagide" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <p class="copyright">© {new Date().getFullYear()} Jamlick Sagide</p>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".main-nav");
+      toggle?.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        nav?.classList.toggle("open", !expanded);
+      });
+    </script>
+  </body>
+</html>
