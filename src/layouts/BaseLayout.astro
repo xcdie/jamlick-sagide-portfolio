@@ -1,13 +1,21 @@
 ---
 import Seo from "../components/Seo.astro";
+import { PROFILES, PROJECTS } from "../data/site.mjs";
 import "../styles/global.css";
 
-const {
-  title,
-  description,
-  path,
-  active = ""
-} = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  active?: string;
+  /** Breadcrumb trail without "Home". Structured data is emitted for every trail; the visible trail only on pages 3+ levels deep. */
+  crumbs?: { name: string; path: string }[];
+  pageType?: "WebPage" | "ProfilePage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  project?: { name: string; description: string; url: string; repo?: string };
+  noindex?: boolean;
+}
+
+const { title, description, path, active = "", crumbs = [], pageType, project, noindex } = Astro.props;
 
 const nav = [
   { href: "/", label: "Home", key: "home" },
@@ -17,59 +25,100 @@ const nav = [
   { href: "/experience/", label: "Experience", key: "experience" },
   { href: "/contact/", label: "Contact", key: "contact" }
 ];
+
+const visibleTrail = crumbs.length > 1 ? [{ name: "Home", path: "/" }, ...crumbs] : [];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1224" />
-    <Seo title={title} description={description} path={path} />
+    <meta name="theme-color" content="#f4f1e9" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <Seo title={title} description={description} path={path} pageType={pageType} crumbs={crumbs} project={project} noindex={noindex} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container nav-wrap">
         <a class="wordmark" href="/" aria-label="Jamlick Sagide home">
-          <span class="wordmark-mark">JS</span>
+          <span class="wordmark-mark" aria-hidden="true">JS</span>
           <span>JAMLICK SAGIDE</span>
         </a>
-        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
           <span></span><span></span>
         </button>
-        <nav class="main-nav" aria-label="Main navigation">
+        <nav class="main-nav" id="site-nav" aria-label="Main navigation">
           {nav.map((item) => (
-            <a href={item.href} class:list={{ active: active === item.key }}>{item.label}</a>
+            <a href={item.href} class:list={{ active: active === item.key }} aria-current={active === item.key ? "page" : undefined}>{item.label}</a>
           ))}
         </nav>
       </div>
     </header>
     <main id="main">
+      {visibleTrail.length > 0 && (
+        <nav class="container breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            {visibleTrail.map((c, i) => (
+              <li>
+                {i < visibleTrail.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <slot />
     </main>
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
           <a class="wordmark footer-wordmark" href="/">
-            <span class="wordmark-mark">JS</span><span>JAMLICK SAGIDE</span>
+            <span class="wordmark-mark" aria-hidden="true">JS</span><span>JAMLICK SAGIDE</span>
           </a>
-          <p class="muted footer-note">Building useful technology. Learning in public.</p>
+          <p class="muted footer-note">Software developer in Kenya. Backend, APIs and cybersecurity.</p>
         </div>
-        <div class="footer-links">
-          <a href="https://github.com/xcdie" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://linkedin.com/in/jamlicksagide" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="/contact/">Contact</a>
+        <div class="footer-columns">
+          <nav aria-label="Footer: site">
+            <p class="footer-heading">Site</p>
+            <ul class="footer-links">
+              <li><a href="/about/">About</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href={PROJECTS.kollektiv.path}>Kollektiv</a></li>
+              <li><a href={PROJECTS.webguard.path}>KE WEBGUARD</a></li>
+              <li><a href="/skills/">Skills</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Footer: profiles">
+            <p class="footer-heading">Profiles</p>
+            <ul class="footer-links">
+              {PROFILES.map((p) => (
+                <li><a href={p.url} target="_blank" rel="noopener noreferrer me">{p.label}<span class="sr-only"> (opens in a new tab)</span></a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
         <p class="copyright">© {new Date().getFullYear()} Jamlick Sagide</p>
       </div>
     </footer>
     <script>
-      const toggle = document.querySelector(".menu-toggle");
-      const nav = document.querySelector(".main-nav");
-      toggle?.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!expanded));
-        nav?.classList.toggle("open", !expanded);
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const nav = document.querySelector<HTMLElement>(".main-nav");
+      const setOpen = (open: boolean) => {
+        toggle?.setAttribute("aria-expanded", String(open));
+        nav?.classList.toggle("open", open);
+      };
+      toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
+          toggle.focus();
+        }
       });
     </script>
   </body>

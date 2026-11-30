@@ -1,55 +1,161 @@
 ---
+/**
+ * All SEO tags for a page: title, description, robots, canonical, Open Graph, Twitter and JSON-LD.
+ * The production origin always comes from Astro.site (astro.config.mjs), never from hard-coded strings.
+ */
+import { PERSON, PROFILES } from "../data/site.mjs";
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Project {
+  name: string;
+  description: string;
+  url: string;
+  repo?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  imageAlt?: string;
+  pageType?: "WebPage" | "ProfilePage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  /** Breadcrumb trail WITHOUT the Home entry, e.g. [{ name: "Projects", path: "/projects/" }] */
+  crumbs?: Crumb[];
+  /** Set on project pages to describe the project as the page's main entity. */
+  project?: Project;
+  noindex?: boolean;
+}
+
+const DEFAULT_IMAGE = "/og-cover.png";
 const {
-  title = "Jamlick Sagide | Software Developer in Kenya",
-  description = "The personal website of Jamlick Sagide, a software developer in Kenya interested in backend engineering, cybersecurity and AI security.",
+  title,
+  description,
   path = Astro.url.pathname,
-  image = "/images/og-cover.svg",
-  type = "website"
+  image = DEFAULT_IMAGE,
+  imageAlt = "Jamlick Sagide, software developer in Kenya focused on backend development, APIs and cybersecurity",
+  pageType = "WebPage",
+  crumbs = [],
+  project,
+  noindex = false,
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://jamlicksagide.vercel.app");
-const canonical = new URL(path, site).toString();
-const imageUrl = new URL(image, site).toString();
+const site = Astro.site as URL; // always defined: astro.config.mjs sets `site`
+const origin = site.origin;
 
-const personSchema = {
-  "@context": "https://schema.org",
+// Canonical URLs always end with "/" (matching trailingSlash: "always"), except real files.
+const cleanPath = path === "/" || path.endsWith("/") || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
+const canonical = new URL(cleanPath, site).href;
+const imageUrl = new URL(image, site).href;
+const isDefaultImage = image === DEFAULT_IMAGE;
+
+const personId = `${origin}/#person`;
+const websiteId = `${origin}/#website`;
+const pageId = `${canonical}#webpage`;
+
+const personNode = {
   "@type": "Person",
-  name: "Jamlick Sagide",
-  url: site.toString(),
-  image: imageUrl,
-  jobTitle: "Software Developer",
-  description,
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "KE"
-  },
-  sameAs: [
-    "https://github.com/xcdie",
-    "https://www.linkedin.com/in/jamlick-sagide-b6075434a/",
-    "https://tryhackme.com/p/jamlickmarsh400"
-  ],
-  knowsAbout: [
-    "Software development",
-    "Backend engineering",
-    "API design",
-    "Cybersecurity",
-    "AI security"
-  ]
+  "@id": personId,
+  name: PERSON.name,
+  url: `${origin}/`,
+  jobTitle: PERSON.jobTitle,
+  description: PERSON.description,
+  address: { "@type": "PostalAddress", addressCountry: PERSON.countryCode },
+  knowsAbout: PERSON.knowsAbout,
+  sameAs: PROFILES.map((p) => p.url),
+  ...(PERSON.image ? { image: new URL(PERSON.image, site).href } : {}),
 };
+
+const websiteNode = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: `${origin}/`,
+  name: PERSON.name,
+  inLanguage: "en",
+  publisher: { "@id": personId },
+};
+
+const trail = crumbs.length ? [{ name: "Home", path: "/" }, ...crumbs] : [];
+const breadcrumbNode = trail.length
+  ? {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: trail.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.path, site).href,
+      })),
+    }
+  : null;
+
+const mainEntity = project
+  ? {
+      "@type": "CreativeWork",
+      name: project.name,
+      description: project.description,
+      url: project.url,
+      creator: { "@id": personId },
+      ...(project.repo ? { sameAs: [project.repo] } : {}),
+    }
+  : pageType === "ProfilePage"
+    ? { "@id": personId }
+    : undefined;
+
+const pageNode = {
+  "@type": pageType,
+  "@id": pageId,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: "en",
+  isPartOf: { "@id": websiteId },
+  author: { "@id": personId },
+  ...(breadcrumbNode ? { breadcrumb: { "@id": breadcrumbNode["@id"] } } : {}),
+  ...(mainEntity ? { mainEntity } : {}),
+};
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [personNode, websiteNode, pageNode, ...(breadcrumbNode ? [breadcrumbNode] : [])],
+};
+// "<" is escaped so the JSON can never close the script element early.
+const jsonLd = JSON.stringify(graph).replace(/</g, "\\u003c");
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href={canonical} />
-<meta property="og:type" content={type} />
-<meta property="og:site_name" content="Jamlick Sagide" />
+<meta name="author" content={PERSON.name} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={PERSON.name} />
+<meta property="og:locale" content="en_GB" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
-<meta property="og:image:alt" content="Jamlick Sagide personal portfolio" />
+<meta property="og:image:alt" content={imageAlt} />
+{isDefaultImage && (
+  <>
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </>
+)}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+<meta name="twitter:image:alt" content={imageAlt} />
+{!noindex && <script type="application/ld+json" set:html={jsonLd}></script>}

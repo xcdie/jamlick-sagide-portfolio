@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PROJECTS } from "../../data/site.mjs";
+
+const { kollektiv: p, webguard } = PROJECTS;
+const title = "Kollektiv: Professional Community Platform | Jamlick Sagide";
+const description = "Kollektiv is a professional community platform by Jamlick Sagide that brings profiles, communities, discussions, project showcases and opportunities together.";
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={p.path}
+  active="projects"
+  crumbs={[{ name: "Projects", path: "/projects/" }, { name: "Kollektiv", path: p.path }]}
+  project={{ name: p.name, description: "A professional community platform that turns participation into career opportunities.", url: p.live, repo: p.repo }}
+>
+  <section class="page-hero section"><div class="container narrow"><p class="eyebrow">PROJECT · COMMUNITY PLATFORM</p><h1>Kollektiv<br /><span class="text-accent">community platform.</span></h1><p class="hero-lead">Kollektiv is a professional community platform designed to turn participation into career opportunities. It is a project by Jamlick Sagide.</p><div class="button-row"><a class="button button-primary" href={p.live} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a><a class="button button-ghost" href={p.repo} target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></div></div></section>
+  <section class="section"><div class="container content-grid"><div><p class="eyebrow">OVERVIEW</p><h2>Participation that<br /><span class="text-accent">leads somewhere.</span></h2></div><div class="prose">
+    <p>Kollektiv brings professional profiles, communities, discussions, project showcases and opportunities together in one place. The idea is that taking part in a community, by sharing work and joining discussions, should be able to lead to real career opportunities.</p>
+    <h3>What it brings together</h3>
+    <ul class="plain-list"><li>Profiles</li><li>Communities</li><li>Discussions</li><li>Project showcases</li><li>Opportunities</li></ul>
+    <p class="muted small-note">If the live app has been idle, the first load may take a moment.</p>
+  </div></div></section>
+  <section class="section section-muted"><div class="container content-grid"><div><p class="eyebrow">PROJECT FACTS</p><h2>At a glance.</h2></div><div>
+    <dl class="facts">
+      <dt>Type</dt><dd>Web application</dd>
+      <dt>Focus</dt><dd>Professional community and career opportunities</dd>
+      <dt>Built by</dt><dd><a href="/about/">Jamlick Sagide</a></dd>
+      <dt>Live project</dt><dd><a href={p.live} target="_blank" rel="noopener noreferrer">{p.live.replace("https://", "")}<span class="sr-only"> (opens in a new tab)</span></a></dd>
+      <dt>Source code</dt><dd><a href={p.repo} target="_blank" rel="noopener noreferrer">{p.repo.replace("https://", "")}<span class="sr-only"> (opens in a new tab)</span></a></dd>
+    </dl>
+    <p class="muted small-note">More work: <a class="inline-link" href={webguard.path}>KE WEBGUARD</a>, a website security assessment platform, or <a class="inline-link" href="/projects/">all projects</a>.</p>
+  </div></div></section>
+</BaseLayout>

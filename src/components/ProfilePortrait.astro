@@ -1,0 +1,28 @@
+---
+/**
+ * Hero portrait. If a real photo exists at src/assets/profile.(jpg|jpeg|png|webp) it is optimised by Astro
+ * (resized, converted to WebP, responsive srcset) and shown. Until then a neutral "JS" monogram is shown, so the
+ * page never displays a fake or placeholder photo. No code change is needed to switch: just add the file.
+ */
+import { Image } from "astro:assets";
+
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/profile.{jpg,jpeg,png,webp}", { eager: true });
+const photo = Object.values(photos)[0]?.default;
+---
+{photo ? (
+  <Image
+    src={photo}
+    alt="Portrait of Jamlick Sagide"
+    width={520}
+    height={598}
+    widths={[320, 520, 780]}
+    sizes="(max-width: 700px) 360px, 420px"
+    format="webp"
+    quality={80}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+) : (
+  <div class="portrait-mark" aria-hidden="true">JS</div>
+)}

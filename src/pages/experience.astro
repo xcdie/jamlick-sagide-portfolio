@@ -1,13 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const description = "Professional development journey of Jamlick Sagide, including software development studies, practical project work and technical learning.";
+import { PROJECTS, PROFILES } from "../data/site.mjs";
+
+const { kollektiv, webguard } = PROJECTS;
+const tryhackme = PROFILES.find((p) => p.key === "tryhackme")!;
+const title = "Experience & Projects | Jamlick Sagide";
+const description = "Practical experience and project work by Jamlick Sagide in software development, backend engineering and cybersecurity, including Kollektiv and KE WEBGUARD.";
 ---
-<BaseLayout title="Experience & Learning | Jamlick Sagide" description={description} path="/experience/" active="experience">
-  <section class="page-hero section"><div class="container"><p class="eyebrow">EXPERIENCE & LEARNING</p><h1>Progress through<br /><span class="text-accent">practice.</span></h1><p class="hero-lead">My development journey combines formal learning, hands-on projects and independent technical exploration.</p></div></section>
+<BaseLayout title={title} description={description} path="/experience/" active="experience" crumbs={[{ name: "Experience", path: "/experience/" }]}>
+  <section class="page-hero section"><div class="container"><p class="eyebrow">EXPERIENCE & LEARNING</p><h1>Progress through<br /><span class="text-accent">practice.</span></h1><p class="hero-lead">My development journey combines hands-on projects and independent technical exploration.</p></div></section>
   <section class="section"><div class="container timeline">
-    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">EDUCATION</p><h2>Software Development</h2><p>Studying software development in Nyeri, Kenya, building foundations in programming, application development and problem-solving.</p></article>
-    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">PRACTICAL EXPERIENCE</p><h2>Software development attachment</h2><p>Gaining practical exposure through an attachment arrangement, applying development knowledge and learning from real project work.</p></article>
-    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">INDEPENDENT PROJECTS</p><h2>Building Kollektiv & KE WEBGUARD</h2><p>Developing products that explore professional communities, web applications and website security assessment.</p></article>
-    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">ONGOING LEARNING</p><h2>Cybersecurity & AI security</h2><p>Continuing to explore cybersecurity concepts and the security challenges of modern software and AI systems.</p></article>
+    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">PRACTICAL EXPERIENCE</p><h2>Software development</h2><p>Gaining practical exposure to software development, applying my skills and learning from real project work.</p></article>
+    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">INDEPENDENT PROJECTS</p><h2>Building Kollektiv &amp; KE WEBGUARD</h2><p>Developing products that explore professional communities, web applications and website security assessment. Read about <a class="inline-link" href={kollektiv.path}>Kollektiv</a> and <a class="inline-link" href={webguard.path}>KE WEBGUARD</a>.</p></article>
+    <article class="timeline-item"><span class="timeline-dot"></span><p class="eyebrow">ONGOING LEARNING</p><h2>Cybersecurity &amp; AI security</h2><p>Continuing to explore cybersecurity concepts and the security challenges of modern software and AI systems, including hands-on practice on <a class="inline-link" href={tryhackme.url} target="_blank" rel="noopener noreferrer me">TryHackMe<span class="sr-only"> (opens in a new tab)</span></a>.</p></article>
   </div></section>
 </BaseLayout>

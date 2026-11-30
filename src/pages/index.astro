@@ -1,39 +1,44 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const description = "Jamlick Sagide is a software developer in Kenya focused on backend engineering, API development and cybersecurity. Explore his work, projects and professional journey.";
+import ProfilePortrait from "../components/ProfilePortrait.astro";
+import { PROJECTS } from "../data/site.mjs";
+
+const { kollektiv, webguard } = PROJECTS;
+const title = "Jamlick Sagide | Software Developer & Cybersecurity";
+const description = "Jamlick Sagide is a Kenya-based software developer building backend systems, APIs and web apps, focused on cybersecurity. Creator of Kollektiv and KE WEBGUARD.";
 ---
-<BaseLayout title="Jamlick Sagide | Software Developer in Kenya" description={description} path="/" active="home">
+<BaseLayout title={title} description={description} path="/" active="home" pageType="ProfilePage">
   <section class="hero section">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> SOFTWARE DEVELOPER · KENYA</p>
-        <h1>Building technology<br /><span class="text-accent">with purpose.</span></h1>
-        <p class="hero-lead">I'm <strong>Jamlick Sagide</strong> — a software development student and technology builder interested in backend engineering, cybersecurity and practical digital products.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> SOFTWARE DEVELOPER · CYBERSECURITY · KENYA</p>
+        <h1>Jamlick Sagide<br /><span class="text-accent">Software developer.</span></h1>
+        <p class="hero-lead">I build backend systems, APIs and web applications, and I'm training as an AI security engineer. My current projects are <a class="inline-link" href={kollektiv.path}>Kollektiv</a>, a professional community platform, and <a class="inline-link" href={webguard.path}>KE WEBGUARD</a>, a website security assessment platform.</p>
         <div class="button-row">
           <a class="button button-primary" href="/projects/">Explore my work <span aria-hidden="true">↗</span></a>
           <a class="button button-ghost" href="/about/">More about me</a>
         </div>
         <div class="hero-meta">
-          <span><i class="status-dot"></i> Based in Kenya</span>
-          <span>Open to learning and collaboration</span>
+          <span><i class="status-dot" aria-hidden="true"></i> Based in Kenya</span>
+          <span>Open to collaboration</span>
         </div>
       </div>
       <div class="portrait-panel">
         <div class="portrait-frame">
-          <img src="/images/profile-placeholder.svg" alt="Temporary profile illustration for Jamlick Sagide" width="520" height="620" />
+          <ProfilePortrait />
           <div class="portrait-caption">
             <span class="caption-label">CURRENT FOCUS</span>
-            <strong>Software · Security · Innovation</strong>
+            <strong>Backend · APIs · Security</strong>
           </div>
         </div>
-        <span class="decor decor-one"></span><span class="decor decor-two"></span>
+        <span class="decor decor-one" aria-hidden="true"></span><span class="decor decor-two" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 
-  <section class="intro-strip">
+  <section class="intro-strip" aria-label="Areas of work">
     <div class="container strip-grid">
-      <p>CURIOUS BY NATURE</p><p>BUILDER BY PRACTICE</p><p>FOCUSED ON IMPACT</p>
+      <p>BACKEND &amp; API DEVELOPMENT</p><p>WEB DEVELOPMENT</p><p>CYBERSECURITY &amp; AI SECURITY</p>
     </div>
   </section>
 
@@ -41,14 +46,17 @@ const description = "Jamlick Sagide is a software developer in Kenya focused on 
     <div class="container">
       <div class="section-heading">
         <div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Technology should<br /><span class="text-accent">solve real problems.</span></h2></div>
-        <a class="text-link" href="/about/">Read my story <span>↗</span></a>
+        <a class="text-link" href="/about/">Read my story <span aria-hidden="true">↗</span></a>
       </div>
       <div class="about-preview">
-        <p class="large-copy">I enjoy turning ideas into working products — from designing backend systems and APIs to exploring how software can be made more secure and useful.</p>
+        <div>
+          <p class="large-copy">I enjoy turning ideas into working products, from designing backend systems and APIs to exploring how software can be made more secure and useful.</p>
+          <p class="muted">See the <a class="inline-link" href="/skills/">technologies I work with</a>, read about my <a class="inline-link" href="/experience/">experience and learning</a>, or <a class="inline-link" href="/contact/">get in touch</a>.</p>
+        </div>
         <div class="focus-list">
-          <div><span>01</span><strong>Software development</strong></div>
-          <div><span>02</span><strong>Backend & API design</strong></div>
-          <div><span>03</span><strong>Cybersecurity & AI security</strong></div>
+          <div><span>01</span><strong>Software &amp; web development</strong></div>
+          <div><span>02</span><strong>Backend &amp; API design</strong></div>
+          <div><span>03</span><strong>Cybersecurity &amp; AI security</strong></div>
         </div>
       </div>
     </div>
@@ -58,16 +66,32 @@ const description = "Jamlick Sagide is a software developer in Kenya focused on 
     <div class="container">
       <div class="section-heading">
         <div><p class="eyebrow">SELECTED WORK</p><h2>Projects I'm <span class="text-accent">building.</span></h2></div>
-        <a class="text-link" href="/projects/">View all projects <span>↗</span></a>
+        <a class="text-link" href="/projects/">View all projects <span aria-hidden="true">↗</span></a>
       </div>
       <div class="project-grid">
         <article class="project-card">
-          <div class="project-art kollektiv-art"><span class="art-k">K.</span><span class="art-label">COMMUNITY · OPPORTUNITY</span></div>
-          <div class="project-content"><p class="eyebrow">01 / COMMUNITY PLATFORM</p><h3>Kollektiv</h3><p>A professional community platform designed around collaboration, learning, project showcases and career opportunities.</p><a class="text-link" href="https://kollektiv-1.onrender.com/" target="_blank" rel="noreferrer">Visit Kollektiv ↗</a></div>
+          <div class="project-art kollektiv-art" aria-hidden="true"><span class="art-k">K.</span><span class="art-label">COMMUNITY · OPPORTUNITY</span></div>
+          <div class="project-content">
+            <p class="eyebrow">01 / COMMUNITY PLATFORM</p>
+            <h3><a href={kollektiv.path}>Kollektiv</a></h3>
+            <p>{kollektiv.summary}</p>
+            <div class="link-row">
+              <a class="text-link" href={kollektiv.path}>Project details <span aria-hidden="true">→</span></a>
+              <a class="text-link" href={kollektiv.live} target="_blank" rel="noopener noreferrer">Visit Kollektiv <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+            </div>
+          </div>
         </article>
         <article class="project-card">
-          <div class="project-art webguard-art"><span class="shield-symbol">◇</span><span class="art-label">WEB SECURITY · ASSESSMENT</span></div>
-          <div class="project-content"><p class="eyebrow">02 / CYBERSECURITY PLATFORM</p><h3>KE WEBGUARD</h3><p>A website security assessment platform focused on helping teams understand and improve their security posture.</p><a class="text-link" href="https://ke-webguard.onrender.com/" target="_blank" rel="noreferrer">Visit KE WEBGUARD ↗</a></div>
+          <div class="project-art webguard-art" aria-hidden="true"><span class="shield-symbol">◇</span><span class="art-label">WEB SECURITY · ASSESSMENT</span></div>
+          <div class="project-content">
+            <p class="eyebrow">02 / CYBERSECURITY PLATFORM</p>
+            <h3><a href={webguard.path}>KE WEBGUARD</a></h3>
+            <p>{webguard.summary}</p>
+            <div class="link-row">
+              <a class="text-link" href={webguard.path}>Project details <span aria-hidden="true">→</span></a>
+              <a class="text-link" href={webguard.live} target="_blank" rel="noopener noreferrer">Visit KE WEBGUARD <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+            </div>
+          </div>
         </article>
       </div>
     </div>
@@ -76,7 +100,7 @@ const description = "Jamlick Sagide is a software developer in Kenya focused on 
   <section class="section">
     <div class="container callout">
       <div><p class="eyebrow">LET'S CONNECT</p><h2>Have an idea or<br />want to collaborate?</h2></div>
-      <a class="button button-primary" href="/contact/">Get in touch <span>↗</span></a>
+      <a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </BaseLayout>

@@ -1,13 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const description = "Contact Jamlick Sagide for software development, technology projects, collaboration and professional opportunities.";
+import { PROFILES } from "../data/site.mjs";
+
+const title = "Contact Jamlick Sagide | Software Developer";
+const description = "Contact Jamlick Sagide for software development, backend and API projects, collaboration and professional opportunities. Email, LinkedIn, GitHub and TryHackMe.";
+const roles: Record<string, string> = { github: "Code & projects", linkedin: "Professional network", tryhackme: "Cybersecurity learning" };
 ---
-<BaseLayout title="Contact Jamlick Sagide | Software Developer" description={description} path="/contact/" active="contact">
+<BaseLayout title={title} description={description} path="/contact/" active="contact" pageType="ContactPage" crumbs={[{ name: "Contact", path: "/contact/" }]}>
   <section class="page-hero section"><div class="container narrow"><p class="eyebrow">CONTACT</p><h1>Let's make<br /><span class="text-accent">something useful.</span></h1><p class="hero-lead">For project conversations, collaboration, learning opportunities or professional enquiries, reach out through one of the links below.</p></div></section>
   <section class="section"><div class="container contact-grid"><div><p class="eyebrow">GET IN TOUCH</p><h2>Start a conversation.</h2><p class="muted">The best conversations begin with a clear idea, a thoughtful question or a shared interest in building better technology.</p></div><div class="contact-links">
-    <a href="mailto:jamlickmarsh400@gmail.com"><span>Email</span><strong>jamlickmarsh400@gmail.com ↗</strong></a>
-    <a href="https://linkedin.com/in/jamlicksagide" target="_blank" rel="noreferrer"><span>Professional network</span><strong>LinkedIn ↗</strong></a>
-    <a href="https://github.com/xcdie" target="_blank" rel="noreferrer"><span>Code & projects</span><strong>GitHub ↗</strong></a>
-    <a href="https://tryhackme.com/p/jamlickmarsh400" target="_blank" rel="noreferrer"><span>Cybersecurity learning</span><strong>TryHackMe ↗</strong></a>
+    <a href="mailto:jamlickmarsh400@gmail.com"><span>Email</span><strong>jamlickmarsh400@gmail.com <span aria-hidden="true">↗</span></strong></a>
+    {PROFILES.map((p) => (
+      <a href={p.url} target="_blank" rel="noopener noreferrer me"><span>{roles[p.key]}</span><strong>{p.label} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></strong></a>
+    ))}
   </div></div></section>
 </BaseLayout>

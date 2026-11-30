@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#0b1224"/><circle cx="1000" cy="100" r="360" fill="#172b52"/><circle cx="1000" cy="100" r="250" fill="#1d3769"/>
-<text x="90" y="230" fill="#8fb0ff" font-family="Arial,sans-serif" font-size="24" letter-spacing="7">SOFTWARE DEVELOPER · KENYA</text>
-<text x="90" y="335" fill="#f0f4ff" font-family="Arial,sans-serif" font-size="76" font-weight="700">Jamlick Sagide</text>
-<text x="90" y="405" fill="#b8c7e5" font-family="Arial,sans-serif" font-size="32">Software · Security · Innovation</text>
-<text x="90" y="540" fill="#8fb0ff" font-family="Arial,sans-serif" font-size="19">jamlicksagide.com</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Jamlick Sagide, software developer in Kenya">
+  <rect width="1200" height="630" fill="#f4f1e9"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#252923" stroke-opacity=".15" stroke-width="2"/>
+  <rect x="90" y="86" width="72" height="72" rx="14" fill="#315b49"/>
+  <text x="126" y="136" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="32" fill="#f4f1e9">JS</text>
+  <text x="90" y="262" font-family="DM Sans, Inter, Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="5" fill="#315b49">SOFTWARE DEVELOPER · CYBERSECURITY · KENYA</text>
+  <text x="86" y="372" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="108" letter-spacing="-3" fill="#252923">Jamlick Sagide</text>
+  <text x="90" y="448" font-family="DM Sans, Inter, Arial, sans-serif" font-size="34" fill="#555d53">Backend development · APIs · Web development</text>
+  <text x="90" y="496" font-family="DM Sans, Inter, Arial, sans-serif" font-size="34" fill="#555d53">Cybersecurity · AI security</text>
+  <line x1="90" y1="540" x2="1110" y2="540" stroke="#252923" stroke-opacity=".15" stroke-width="2"/>
+  <text x="90" y="578" font-family="DM Sans, Inter, Arial, sans-serif" font-size="24" fill="#686d63">jamlick-sagide-portfolio.vercel.app</text>
+</svg>

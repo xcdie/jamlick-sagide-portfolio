@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PROJECTS } from "../../data/site.mjs";
+
+const { webguard: p, kollektiv } = PROJECTS;
+const title = "KE WEBGUARD: Website Security Assessment | Jamlick Sagide";
+const description = "KE WEBGUARD, by Jamlick Sagide, is a website security assessment platform. It checks TLS, headers, cookies and email authentication, and explains the fixes.";
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={p.path}
+  active="projects"
+  crumbs={[{ name: "Projects", path: "/projects/" }, { name: "KE WEBGUARD", path: p.path }]}
+  project={{ name: p.name, description: "A website security assessment platform that helps website owners understand their security posture through checks and actionable findings.", url: p.live, repo: p.repo }}
+>
+  <section class="page-hero section"><div class="container narrow"><p class="eyebrow">PROJECT · CYBERSECURITY</p><h1>KE WEBGUARD<br /><span class="text-accent">security assessment.</span></h1><p class="hero-lead">KE WEBGUARD is a website security assessment platform that helps website owners understand their security posture through checks and actionable findings. It is a project by Jamlick Sagide.</p><div class="button-row"><a class="button button-primary" href={p.live} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a><a class="button button-ghost" href={p.repo} target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a></div></div></section>
+  <section class="section"><div class="container content-grid"><div><p class="eyebrow">WHAT IT DOES</p><h2>Clear findings,<br /><span class="text-accent">practical fixes.</span></h2></div><div class="prose">
+    <p>KE WEBGUARD assesses a website's public security configuration and reports what it finds. Each finding includes a severity, the evidence that was observed and recommended steps to fix it.</p>
+    <h3>Areas it checks</h3>
+    <ul class="plain-list"><li>HTTPS and TLS configuration</li><li>HTTP security headers</li><li>Cookie security and redirects</li><li>DNS and email authentication</li><li>Exposed files</li></ul>
+    <p>Assessments are non-intrusive and do not attempt to exploit vulnerabilities. The deeper checks, such as port, malware-indicator and exposed-file checks, run only on websites whose ownership has been verified. Results can be exported as PDF reports.</p>
+    <p class="muted small-note">If the live app has been idle, the first load may take a moment.</p>
+  </div></div></section>
+  <section class="section section-muted"><div class="container content-grid"><div><p class="eyebrow">PROJECT FACTS</p><h2>At a glance.</h2></div><div>
+    <dl class="facts">
+      <dt>Type</dt><dd>Web application</dd>
+      <dt>Focus</dt><dd>Website security assessment</dd>
+      <dt>Built with</dt><dd>Python, FastAPI and SQLAlchemy, with an automated test suite</dd>
+      <dt>Built by</dt><dd><a href="/about/">Jamlick Sagide</a></dd>
+      <dt>Live project</dt><dd><a href={p.live} target="_blank" rel="noopener noreferrer">{p.live.replace("https://", "")}<span class="sr-only"> (opens in a new tab)</span></a></dd>
+      <dt>Source code</dt><dd><a href={p.repo} target="_blank" rel="noopener noreferrer">{p.repo.replace("https://", "")}<span class="sr-only"> (opens in a new tab)</span></a></dd>
+    </dl>
+    <p class="muted small-note">More work: <a class="inline-link" href={kollektiv.path}>Kollektiv</a>, a professional community platform, or <a class="inline-link" href="/projects/">all projects</a>. Security is also a focus of my <a class="inline-link" href="/skills/">skills</a>.</p>
+  </div></div></section>
+</BaseLayout>
