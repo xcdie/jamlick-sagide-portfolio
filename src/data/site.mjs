@@ -27,8 +27,9 @@ export const PERSON = {
 /** Public profiles. Used for Person "sameAs", the footer and the contact page. */
 export const PROFILES = [
   { key: "github", label: "GitHub", url: "https://github.com/xcdie" },
-  { key: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/jamlicksagide" },
+  { key: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/jamlick-sagide-b6075434a/" },
   { key: "tryhackme", label: "TryHackMe", url: "https://tryhackme.com/p/jamlickmarsh400" },
+  { key: "instagram", label: "Instagram", url: "https://www.instagram.com/_.wun.a/" }
 ];
 
 export const PROJECTS = {
