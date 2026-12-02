@@ -46,6 +46,9 @@ const {
 
 const site = Astro.site as URL; // always defined: astro.config.mjs sets `site`
 const origin = site.origin;
+// Set this only after Bing Webmaster Tools provides a verification value. Keeping it
+// optional preserves the existing Google verification files while enabling Bing separately.
+const bingSiteVerification = (process.env.BING_SITE_VERIFICATION || "").trim();
 
 // Canonical URLs always end with "/" (matching trailingSlash: "always"), except real files.
 const cleanPath = path === "/" || path.endsWith("/") || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
@@ -129,6 +132,7 @@ const jsonLd = JSON.stringify(graph).replace(/</g, "\\u003c");
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={PERSON.name} />
+{bingSiteVerification && <meta name="msvalidate.01" content={bingSiteVerification} />}
 {noindex ? (
   <meta name="robots" content="noindex, follow" />
 ) : (
